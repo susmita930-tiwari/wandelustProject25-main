@@ -1,0 +1,97 @@
+<style>
+  .btn-danger {
+    display: flex;
+    align-items: center;
+    border-radius: 25px;
+    padding: 0.35rem 1rem;
+  }
+
+  .search-bar {
+    border-radius: 25px;
+    font-size: 0.85rem;
+    padding: 0.35rem 1rem;
+    border: 1px solid #ccc;
+  }
+
+  /* MOBILE HAMBURGER FIX */
+  @media (max-width: 768px) {
+    .navbar-collapse {
+      background: #fff;
+      padding: 1rem;
+      margin-top: 0.8rem;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .nav-search {
+      width: 100%;
+      margin: 0.8rem 0;
+    }
+
+    .nav-search form {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .search-bar {
+      width: 100%;
+    }
+
+    .navbar-nav.ms-auto {
+      border-top: 1px solid #eee;
+      padding-top: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .navbar-toggler {
+      border-radius: 50%;
+    }
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-white border-bottom sticky-top">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="/listing">
+      <i class="fa-regular fa-compass"></i>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listing">Explore</a>
+        <a class="nav-link" href="/bookings">My Trips</a>
+      </div>
+
+      <div class="nav-search ms-auto">
+        <form class="d-flex">
+          <input class="form-control search-bar" placeholder="Search destination">
+          <button class="btn btn-danger">
+            <i class="fa-solid fa-magnifying-glass me-1"></i>Search
+          </button>
+        </form>
+      </div>
+
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listing/new">Airbnb your Home</a>
+
+        <% if(!currentUser){ %>
+          <a class="nav-link fw-bold" href="/user/signup">Sign up</a>
+          <a class="nav-link fw-bold" href="/user/login">Login</a>
+        <% } else { %>
+          <a class="nav-link fw-bold" href="/user/logout">Logout</a>
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+</nav>

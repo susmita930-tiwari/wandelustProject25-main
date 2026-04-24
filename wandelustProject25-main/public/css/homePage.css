@@ -1,0 +1,103 @@
+/* FILTER BAR */
+#filters {
+  display: flex;
+  gap: 1.6rem;
+  padding: 0.7rem 0;
+  align-items: center;
+  position: sticky;
+  top: 64px;
+  background: #fff;
+  z-index: 99;
+  border-bottom: 1px solid #eee;
+}
+
+.filter {
+  text-align: center;
+  opacity: 0.75;
+  padding: 0.4rem 0.6rem;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.filter:hover {
+  background: #f7f7f7;
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.filter i {
+  font-size: 1.2rem;
+}
+
+.filter p {
+  font-size: 0.75rem;
+  margin-top: 0.3rem;
+  font-weight: 500;
+}
+
+/* TAX TOGGLE */
+.tax-toggle {
+  margin-left: auto;
+  background: #f7f7f7;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+}
+
+/* LISTING CARDS */
+.card-listing {
+  text-decoration: none;
+  color: inherit;
+}
+
+.listing-card {
+  border: none;
+  transition: transform 0.25s ease;
+}
+
+.card-listing:hover .listing-card {
+  transform: translateY(-4px);
+}
+
+.listing-card img {
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #eee;
+}
+
+.card-body {
+  padding: 0.5rem 0.2rem;
+}
+
+.card-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.card-price {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.tax-info {
+  font-size: 0.75rem;
+  color: #777;
+  display: none;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  #filters {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  #filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter {
+    min-width: 70px;
+  }
+}
